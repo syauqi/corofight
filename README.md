@@ -1,82 +1,100 @@
-<h1 align="center">Selamat datang di repository Corofight! 👋🏻</h1>
+# Corofight
 
-![corofight-preview](https://user-images.githubusercontent.com/46257169/173133857-40825765-7096-463a-b66c-a9b23ff944fc.png)
+Corofight is a one-page COVID-19 awareness site from 2020, with animations made for Lottie. It was also a way to learn how to play Lottie animations on a web page.
 
-<p></p>
+![Preview of the Corofight page](https://user-images.githubusercontent.com/46257169/173133857-40825765-7096-463a-b66c-a9b23ff944fc.png)
 
-<h4 align="center">Website edukasi pencegahan COVID-19 dengan animasi yang dibuat dengan <a href="https://lottiefiles.com/" target="_blank">Lottie</a>.
-</h4>
+Live demo: https://corofight.netlify.app/
 
-<p></p>
+## Status
 
-<p align="center">
-	<img src="https://img.shields.io/github/issues/syauqi/corofight?style=flat-square">
-	<img src="https://img.shields.io/github/stars/syauqi/corofight?style=flat-square"> 
-	<img src="https://img.shields.io/github/forks/syauqi/corofight?style=flat-square">
-	<img src="https://img.shields.io/github/license/syauqi/corofight?style=flat-square">
-	<img src="https://img.shields.io/badge/maintained%3F-no-red.svg?style=flat-square">
-	<img src="https://img.shields.io/github/followers/syauqi.svg?style=flat-square&label=followers">
-</p>
+This repo was archived in December 2026 and is read-only. The page was written in 2020. You can still clone or fork it, but it gets no fixes or updates.
 
-<p align="center">
-  <a href="#tentang">Tentang Project</a> •
-  <a href="#demo">Demo</a> •
-  <a href="#download">Download & Install</a> •
-  <a href="#dukungan">Dukungan</a> •
-  <a href="#kontribusi">Kontribusi</a> •
-  <a href="#lisensi">Lisensi</a>
-</p>
+**The health advice on this page dates from 2020. Do not rely on it today.** For current advice, use official sources:
 
-<p></p>
+- [World Health Organization: coronavirus](https://www.who.int/health-topics/coronavirus)
+- [Ministry of Health of Indonesia (Kementerian Kesehatan)](https://kemkes.go.id/)
+- [Kementerian Kesehatan: Infeksi Emerging](https://infeksiemerging.kemkes.go.id/)
 
-<h2 id="tentang">🦠 Tentang Corofight</h2>
-Website ini berisi tentang cara dan pecegahan tentang corona virus yang dibuat dengan animasi menggunakan lottie sekaligus mempelajari cara kerja dari lottifiles.
+## What it does
 
-<p></p>
+- Shows a header card with a moving virus animation
+- Shows five prevention cards, each with its own animation: no handshakes, wear a mask, wash your hands with soap, wash for 20 seconds, and protect yourself
+- Fades the cards in while you scroll
+- Links to a health page on Halodoc from the menu
 
-<h2 id="demo">🏠 Halaman Demo</h2>
+The Lottie part is short and easy to reuse. Any element with the class `bodymovin` and a `data-icon` path plays that animation file:
 
-Halaman demo dapat dilihat di https://corofight.netlify.app/ disana kalian dapat melihat bagaimana animasi yang saya gunakan bisa berjalan di website menggunakan lottiefiles
-
-<p></p>
-
-<h2 id="download">🐱‍💻 Panduan Menjalankan & Install Aplikasi</h2>
-
-Untuk menjalankan aplikasi atau web ini setidaknya satu web browser yang terinstall di komputer anda.
-
-```bash
-# Clone repository ini atau download di
-$ git clone https://github.com/syauqi/corofight.git
-
-# Klik index.html di folder yang sudah di clone maka akan muncul halaman corofight!
-
+```html
+<div class="bodymovin" data-icon="assets/json/corona-virus.json"></div>
 ```
 
-<p></p>
+The code that does this is in `assets/scripts/lottie.js`. It needs jQuery and lottie-web on the page.
 
-<h2 id="dukungan">💌 Dukungan</h2>
+## Built with
 
-Kalian bisa mendukung saya di platform trakteer! Dukungan kalian akan sangat membantu untuk saya, namun dengan anda star project ini juga sudah sangat membantu lho!
+- HTML, CSS and JavaScript
+- Bootstrap 5.0.0-alpha1, with Popper 1.16.0
+- jQuery 3.3.1
+- lottie-web (bodymovin) 5.7.1
+- AOS 2.3.1 for the scroll effect
+- Inter font from Google Fonts
 
-<p></p>
+All libraries load from public CDNs, so you need an internet connection.
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img id="wse-buttons-preview" src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" style="border:0px;height:40px;" alt="Trakteer Saya"></a>
+## Run it locally
 
-<p></p>
+You need Git, a web browser and a small local web server. The page loads its animations as separate JSON files, and browsers usually block that when you open `index.html` with a double-click.
 
-<h2 id="kontribusi">🤝 Kontribusi</h2>
+```bash
+git clone https://github.com/syauqi/corofight.git
+cd corofight
+python3 -m http.server 8000
+```
 
-Contributions, issues and feature requests sangat saya apresiasi karena aplikasi ini jauh dari kata sempurna. Jangan ragu untuk pull request dan membuat perubahan pada project ini.
+Then open http://localhost:8000 in your browser. On Windows the command may be `python` in place of `python3`.
 
-Berhubung Project ini saya selesaikan sendiri, namun banyak fitur dan banyak hal yang bisa diperbaiki maka bantuan kalian sangat saya apresiasi.
+If you do not have Python, any other static server is fine, for example the Live Server extension in Visual Studio Code.
 
-<p></p>
+## Known limits
 
-<h2 id="lisensi">📝 Lisensi</h2>
+- The text under each heading is lorem ipsum. Only the headings carry real content.
+- The page mixes Indonesian and English.
+- The three menu links all open the same Halodoc page. Halodoc is a separate site and is not part of this project.
+- The "Mulai Sekarang" button only plays a small effect. It does not open anything.
+- It uses an alpha version of Bootstrap 5 from 2020 and an old jQuery version. Do not start a new project from these versions.
+- Two animation files, `calendar.json` and `defend-virus.json`, are in the repo but not used on the page.
 
-- Copyright © 2022 SYAUQIZAIDAN KHAIRAN KHALAF
-- Corofight adalah aplikasi web open-source yang berlisensi dibawah lisensi MIT
+## Credits
 
----
+- [LottieFiles](https://lottiefiles.com/) for the animations. The names of the animation authors were not recorded in this repo.
+- [lottie-web](https://github.com/airbnb/lottie-web) for playing the animations
+- [Bootstrap](https://getbootstrap.com/), [jQuery](https://jquery.com/) and [AOS](https://github.com/michalsnik/aos)
 
-**<p align="center">Made with ❤️ by SYAUQIZAIDAN KHAIRAN KHALAF</p>**
+## Support
+
+If this project helped you, you can support the author on Trakteer.
+
+<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Support on Trakteer"></a>
+
+## License
+
+Copyright (c) 2022 Syauqizaidan Khairan Khalaf.
+
+The code written for this project is under the [MIT licence](LICENSE). The animations, the font and the libraries are not covered by it and keep their own licences.
+
+## Ringkasan (Bahasa Indonesia)
+
+Corofight adalah situs satu halaman tentang pencegahan COVID-19 dari tahun 2020, dengan animasi Lottie. Project ini juga dibuat untuk belajar cara menampilkan animasi Lottie di website.
+
+**Status:** repo ini diarsipkan pada Desember 2026 dan hanya bisa dibaca. Kamu masih bisa clone atau fork, tetapi tidak ada perbaikan atau pembaruan lagi.
+
+**Penting:** saran kesehatan di halaman ini berasal dari tahun 2020. Untuk informasi terbaru, buka situs resmi [Kementerian Kesehatan](https://kemkes.go.id/) atau [WHO](https://www.who.int/health-topics/coronavirus).
+
+**Cara menjalankan:**
+
+1. Clone repo ini, lalu masuk ke folder `corofight`.
+2. Jalankan `python3 -m http.server 8000`. Di Windows perintahnya bisa `python -m http.server 8000`.
+3. Buka http://localhost:8000 di browser.
+
+Jangan hanya klik dua kali `index.html`, karena browser biasanya memblokir file animasi JSON. Kamu juga bisa memakai ekstensi Live Server di Visual Studio Code. Koneksi internet tetap diperlukan.
