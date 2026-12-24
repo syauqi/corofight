@@ -1,50 +1,50 @@
 # Corofight
 
-Corofight is a one-page COVID-19 awareness site from 2020, with animations made for Lottie. It was also a way to learn how to play Lottie animations on a web page.
+Corofight adalah website edukasi satu halaman tentang pencegahan COVID-19 dari tahun 2020, dengan animasi Lottie. Project ini sekaligus jadi tempat belajar cara menampilkan animasi Lottie di halaman web.
 
-![Preview of the Corofight page](https://user-images.githubusercontent.com/46257169/173133857-40825765-7096-463a-b66c-a9b23ff944fc.png)
+![Tampilan halaman Corofight](https://user-images.githubusercontent.com/46257169/173133857-40825765-7096-463a-b66c-a9b23ff944fc.png)
 
-Live demo: https://corofight.netlify.app/
+Halaman demo: https://corofight.netlify.app/
 
 ## Status
 
-This repo was archived in December 2026 and is read-only. The page was written in 2020. You can still clone or fork it, but it gets no fixes or updates.
+Repo ini diarsipkan pada Desember 2026 dan hanya bisa dibaca (read-only). Isi halamannya ditulis pada 2020. Kamu masih bisa clone atau fork, tapi tidak ada perbaikan atau pembaruan lagi.
 
-**The health advice on this page dates from 2020. Do not rely on it today.** For current advice, use official sources:
+**Saran kesehatan di halaman ini berasal dari tahun 2020. Jangan dijadikan acuan untuk sekarang.** Untuk informasi terbaru, buka sumber resmi:
 
-- [World Health Organization: coronavirus](https://www.who.int/health-topics/coronavirus)
-- [Ministry of Health of Indonesia (Kementerian Kesehatan)](https://kemkes.go.id/)
+- [World Health Organization (WHO): coronavirus](https://www.who.int/health-topics/coronavirus)
+- [Kementerian Kesehatan Republik Indonesia](https://kemkes.go.id/)
 - [Kementerian Kesehatan: Infeksi Emerging](https://infeksiemerging.kemkes.go.id/)
 
-## What it does
+## Fitur
 
-- Shows a header card with a moving virus animation
-- Shows five prevention cards, each with its own animation: no handshakes, wear a mask, wash your hands with soap, wash for 20 seconds, and protect yourself
-- Fades the cards in while you scroll
-- Links to a health page on Halodoc from the menu
+- Kartu pembuka dengan animasi virus yang bergerak
+- Lima kartu pencegahan, masing-masing dengan animasinya sendiri: jangan bersalaman, pakai masker, cuci tangan pakai sabun, cuci tangan selama 20 detik, dan lindungi diri kamu
+- Kartu muncul perlahan (fade in) saat halaman di-scroll
+- Link dari menu ke halaman kesehatan di Halodoc
 
-The Lottie part is short and easy to reuse. Any element with the class `bodymovin` and a `data-icon` path plays that animation file:
+Bagian Lottie-nya pendek dan gampang dipakai ulang. Elemen apa pun yang punya class `bodymovin` dan path di `data-icon` akan memutar file animasi tersebut:
 
 ```html
 <div class="bodymovin" data-icon="assets/json/corona-virus.json"></div>
 ```
 
-The code that does this is in `assets/scripts/lottie.js`. It needs jQuery and lottie-web on the page.
+Kode yang menjalankannya ada di `assets/scripts/lottie.js`. Kode ini butuh jQuery dan lottie-web di halaman yang sama.
 
-## Built with
+## Dibuat dengan
 
-- HTML, CSS and JavaScript
-- Bootstrap 5.0.0-alpha1, with Popper 1.16.0
+- HTML, CSS, dan JavaScript
+- Bootstrap 5.0.0-alpha1, dengan Popper 1.16.0
 - jQuery 3.3.1
 - lottie-web (bodymovin) 5.7.1
-- AOS 2.3.1 for the scroll effect
-- Inter font from Google Fonts
+- AOS 2.3.1 untuk efek scroll
+- Font Inter dari Google Fonts
 
-All libraries load from public CDNs, so you need an internet connection.
+Semua library dimuat dari CDN publik, jadi kamu butuh koneksi internet.
 
-## Run it locally
+## Cara menjalankan di komputer kamu
 
-You need Git, a web browser and a small local web server. The page loads its animations as separate JSON files, and browsers usually block that when you open `index.html` with a double-click.
+Yang perlu disiapkan: Git, web browser, dan web server lokal yang sederhana. Halaman ini memuat animasinya dari file JSON terpisah, dan browser biasanya memblokir file itu kalau `index.html` dibuka dengan klik dua kali.
 
 ```bash
 git clone https://github.com/syauqi/corofight.git
@@ -52,49 +52,33 @@ cd corofight
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser. On Windows the command may be `python` in place of `python3`.
+Setelah itu buka http://localhost:8000 di browser. Di Windows, perintahnya bisa jadi `python`, bukan `python3`.
 
-If you do not have Python, any other static server is fine, for example the Live Server extension in Visual Studio Code.
+Kalau tidak punya Python, kamu bisa pakai static server lain, misalnya ekstensi Live Server di Visual Studio Code.
 
-## Known limits
+## Keterbatasan
 
-- The text under each heading is lorem ipsum. Only the headings carry real content.
-- The page mixes Indonesian and English.
-- The three menu links all open the same Halodoc page. Halodoc is a separate site and is not part of this project.
-- The "Mulai Sekarang" button only plays a small effect. It does not open anything.
-- It uses an alpha version of Bootstrap 5 from 2020 and an old jQuery version. Do not start a new project from these versions.
-- Two animation files, `calendar.json` and `defend-virus.json`, are in the repo but not used on the page.
+- Teks di bawah setiap judul masih lorem ipsum. Hanya judulnya yang berisi konten asli.
+- Halamannya mencampur bahasa Indonesia dan bahasa Inggris.
+- Ketiga link di menu membuka halaman Halodoc yang sama. Halodoc adalah website terpisah dan bukan bagian dari project ini.
+- Tombol "Mulai Sekarang" hanya menampilkan efek kecil, tidak membuka apa pun.
+- Project ini memakai Bootstrap 5 versi alpha dari 2020 dan jQuery versi lama. Jangan pakai versi ini untuk memulai project baru.
+- Dua file animasi, `calendar.json` dan `defend-virus.json`, ada di repo tapi tidak dipakai di halaman.
 
-## Credits
+## Kredit
 
-- [LottieFiles](https://lottiefiles.com/) for the animations. The names of the animation authors were not recorded in this repo.
-- [lottie-web](https://github.com/airbnb/lottie-web) for playing the animations
-- [Bootstrap](https://getbootstrap.com/), [jQuery](https://jquery.com/) and [AOS](https://github.com/michalsnik/aos)
+- [LottieFiles](https://lottiefiles.com/) untuk animasinya. Nama pembuat animasinya tidak tercatat di repo ini.
+- [lottie-web](https://github.com/airbnb/lottie-web) untuk memutar animasi
+- [Bootstrap](https://getbootstrap.com/), [jQuery](https://jquery.com/), dan [AOS](https://github.com/michalsnik/aos)
 
-## Support
+## Dukungan
 
-If this project helped you, you can support the author on Trakteer.
+Kalau project ini membantu kamu, kamu bisa mendukung saya di Trakteer.
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Support on Trakteer"></a>
+<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Trakteer Saya"></a>
 
-## License
+## Lisensi
 
 Copyright (c) 2022 Syauqizaidan Khairan Khalaf.
 
-The code written for this project is under the [MIT licence](LICENSE). The animations, the font and the libraries are not covered by it and keep their own licences.
-
-## Ringkasan (Bahasa Indonesia)
-
-Corofight adalah situs satu halaman tentang pencegahan COVID-19 dari tahun 2020, dengan animasi Lottie. Project ini juga dibuat untuk belajar cara menampilkan animasi Lottie di website.
-
-**Status:** repo ini diarsipkan pada Desember 2026 dan hanya bisa dibaca. Kamu masih bisa clone atau fork, tetapi tidak ada perbaikan atau pembaruan lagi.
-
-**Penting:** saran kesehatan di halaman ini berasal dari tahun 2020. Untuk informasi terbaru, buka situs resmi [Kementerian Kesehatan](https://kemkes.go.id/) atau [WHO](https://www.who.int/health-topics/coronavirus).
-
-**Cara menjalankan:**
-
-1. Clone repo ini, lalu masuk ke folder `corofight`.
-2. Jalankan `python3 -m http.server 8000`. Di Windows perintahnya bisa `python -m http.server 8000`.
-3. Buka http://localhost:8000 di browser.
-
-Jangan hanya klik dua kali `index.html`, karena browser biasanya memblokir file animasi JSON. Kamu juga bisa memakai ekstensi Live Server di Visual Studio Code. Koneksi internet tetap diperlukan.
+Kode yang ditulis untuk project ini memakai [lisensi MIT](LICENSE). Animasi, font, dan library tidak termasuk di dalamnya dan tetap mengikuti lisensi masing-masing.
